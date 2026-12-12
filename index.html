@@ -37,6 +37,9 @@
         <button type="button" class="header-tab is-active" data-section="proyectos" role="tab" aria-selected="true">
           Proyectos
         </button>
+        <button type="button" class="header-tab" data-section="power-bi" role="tab" aria-selected="false" aria-controls="power-bi">
+          Power BI
+        </button>
         <button type="button" class="header-tab" data-section="nosotros" role="tab" aria-selected="false">
           Nosotros
         </button>
@@ -56,7 +59,7 @@
   </header>
 
   <!-- Full-screen Editorial Index Overlay (triggered by Menu) -->
-  <div class="index-overlay" id="indexOverlay" aria-hidden="true">
+  <div class="index-overlay" id="indexOverlay" aria-hidden="true" inert>
     <div class="index-overlay-inner">
       <div class="index-header">
         <span class="mono-label">INDICE GENERAL / JCA</span>
@@ -67,7 +70,8 @@
           <span class="mono-label">SECCIONES</span>
           <ul class="index-links">
             <li><button type="button" class="index-link" data-jump-section="proyectos">01. Proyectos</button></li>
-            <li><button type="button" class="index-link" data-jump-section="nosotros">02. Nosotros</button></li>
+            <li><button type="button" class="index-link" data-jump-section="power-bi">02. Power BI</button></li>
+            <li><button type="button" class="index-link" data-jump-section="nosotros">03. Nosotros</button></li>
           </ul>
         </div>
         <div class="index-col">
@@ -104,7 +108,46 @@
       </div>
     </section>
 
-    <!-- SECTION 2: NOSOTROS (#1 BLOND dark mode + #5 50/50 split) -->
+    <section id="power-bi" class="section-reports" aria-labelledby="reportsTitle">
+      <div class="reports-intro">
+        <h1 id="reportsTitle">Reportes de Power BI</h1>
+      </div>
+
+      <div class="report-viewer" id="reportViewer">
+        <div class="report-toolbar">
+          <div class="report-selector" role="group" aria-label="Seleccionar reporte">
+            <button type="button" aria-controls="reportMarket" aria-pressed="true">Supermercado</button>
+            <button type="button" aria-controls="reportSales" aria-pressed="false">Ventas</button>
+            <button type="button" aria-controls="reportGames" aria-pressed="false">Videojuegos</button>
+            <button type="button" aria-controls="reportCovid" aria-pressed="false">COVID-19</button>
+          </div>
+          <div class="report-actions">
+            <button type="button" id="reportReload" aria-label="Recargar" title="Recargar">
+              <span>Recargar</span><span aria-hidden="true">↻</span>
+            </button>
+            <button type="button" class="text-btn" id="reportExpand" hidden>Ampliar</button>
+          </div>
+        </div>
+        <div class="report-navigation">
+          <label for="reportPan">Mover</label>
+          <input id="reportPan" type="range" min="0" max="100" value="50" aria-controls="reportViewport"
+            aria-label="Mover el reporte horizontalmente">
+          <button type="button" id="reportFit" aria-controls="reportViewport">Ver todo</button>
+        </div>
+        <div class="report-viewport" id="reportViewport">
+          <iframe id="reportSales" data-start="30" title="Power BI — Reporte de ventas" allowfullscreen hidden
+            data-src="https://app.powerbi.com/view?r=eyJrIjoiZjljYzZlNDUtZGZjMC00NGRlLWIzNmEtOWNjNzA3YmY0Y2QzIiwidCI6ImM0YTY2YzM0LTJiYjctNDUxZi04YmUxLWIyYzI2YTQzMDE1OCIsImMiOjR9"></iframe>
+          <iframe id="reportMarket" data-start="40" title="Power BI — Proyecto Supermercado" allowfullscreen
+            data-src="https://app.powerbi.com/view?r=eyJrIjoiMTlmZDUxNDAtODRiYy00MDAxLTk2MTYtMjkzNDM3OWZiZDEyIiwidCI6ImM0YTY2YzM0LTJiYjctNDUxZi04YmUxLWIyYzI2YTQzMDE1OCIsImMiOjR9"></iframe>
+          <iframe id="reportGames" data-start="50" title="Power BI — Histórico de videojuegos" allowfullscreen hidden
+            data-src="https://app.powerbi.com/view?r=eyJrIjoiNWZhNGM0OGMtMjBkNS00YTY5LTk5MmItYjE3NjgzMzEyMzIwIiwidCI6ImM0YTY2YzM0LTJiYjctNDUxZi04YmUxLWIyYzI2YTQzMDE1OCIsImMiOjR9"></iframe>
+          <iframe id="reportCovid" data-start="50" title="Power BI — Reporte COVID-19" allowfullscreen hidden
+            data-src="https://app.powerbi.com/view?r=eyJrIjoiOGViZWJkYzEtNDJlMC00ZDVmLTkzMzUtMzEyNmFjOWJlYjNiIiwidCI6ImM0YTY2YzM0LTJiYjctNDUxZi04YmUxLWIyYzI2YTQzMDE1OCIsImMiOjR9"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NOSOTROS (#1 BLOND dark mode + #5 50/50 split) -->
     <section id="nosotros" class="section-nosotros" aria-label="Nosotros">
       <div class="about-split">
         <div class="about-media">
@@ -257,7 +300,7 @@
   </div>
 
   <!-- Case Study Bento Modal / Drawer (#4 Amos Cimpean) -->
-  <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true"
+  <div class="case-modal" id="caseModal" aria-hidden="true" inert role="dialog" aria-modal="true"
     aria-labelledby="caseModalTitle">
     <div class="case-modal-bar">
       <div class="case-bar-left">

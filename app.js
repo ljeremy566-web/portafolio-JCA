@@ -2,7 +2,6 @@
   const projects = window.JCA_PROJECTS || [];
 
   const state = {
-    section: "proyectos", // "proyectos" | "nosotros"
     filter: "destacados", // "destacados" | "todos"
     activeProjectIdx: 0
   };
@@ -10,7 +9,13 @@
   // DOM Elements
   const body = document.body;
   const floatingSwitcher = document.getElementById("floatingSwitcher");
-  const sectionProyectos = document.getElementById("proyectos");
+  const sections = document.querySelectorAll(".main-canvas > section");
+  const reportViewer = document.getElementById("reportViewer");
+  const reportButtons = reportViewer.querySelectorAll(".report-selector button");
+  const reportExpand = document.getElementById("reportExpand");
+  const reportViewport = document.getElementById("reportViewport");
+  const reportPan = document.getElementById("reportPan");
+  const reportFit = document.getElementById("reportFit");
   const sectionNosotros = document.getElementById("nosotros");
   const galleryTrack = document.getElementById("galleryTrack");
   const filterGroup = document.getElementById("filterGroup");
@@ -148,8 +153,28 @@
     }
   }
 
+  function positionReport() {
+    const distance = reportViewport.scrollWidth - reportViewport.clientWidth;
+    reportViewport.scrollLeft = distance * reportPan.valueAsNumber / 100;
+  }
+
+  function showReport(button) {
+    const selected = document.getElementById(button.getAttribute("aria-controls"));
+    reportButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    reportViewer.querySelectorAll("iframe").forEach((frame) => {
+      frame.hidden = frame !== selected;
+    });
+
+    // Cargar cada informe una sola vez para conservar los filtros al alternar.
+    if (!selected.hasAttribute("src")) selected.src = selected.dataset.src;
+
+    // Encuadrar la tabla de Ventas o el gráfico central de Supermercado en la primera visita.
+    reportPan.value = selected.dataset.position ?? selected.dataset.start;
+    positionReport();
+  }
+
   function switchSection(sectionName) {
-    state.section = sectionName;
+    sections.forEach((section) => section.classList.toggle("is-visible", section.id === sectionName));
 
     document.querySelectorAll(".header-tab").forEach((btn) => {
       const isTarget = btn.dataset.section === sectionName;
@@ -157,22 +182,17 @@
       btn.setAttribute("aria-selected", String(isTarget));
     });
 
-    if (sectionName === "nosotros") {
-      body.classList.add("theme-dark");
-      sectionProyectos.classList.remove("is-visible");
-      sectionNosotros.classList.add("is-visible");
-      filterGroup.classList.add("is-hidden");
-      if (headerDivider) headerDivider.classList.add("is-hidden");
-      floatingSwitcher.classList.add("is-hidden-section");
+    const hideProjectTools = sectionName !== "proyectos";
+    filterGroup.classList.toggle("is-hidden", hideProjectTools);
+    headerDivider.classList.toggle("is-hidden", hideProjectTools);
+    floatingSwitcher.classList.toggle("is-hidden-section", hideProjectTools);
+    floatingSwitcher.inert = hideProjectTools;
+
+    if (sectionName === "power-bi") {
+      showReport(reportViewer.querySelector('[aria-pressed="true"]'));
+    } else if (sectionName === "nosotros") {
       animateAboutStats();
       triggerAboutLight();
-    } else {
-      body.classList.add("theme-dark");
-      sectionNosotros.classList.remove("is-visible");
-      sectionProyectos.classList.add("is-visible");
-      filterGroup.classList.remove("is-hidden");
-      if (headerDivider) headerDivider.classList.remove("is-hidden");
-      floatingSwitcher.classList.remove("is-hidden-section");
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -249,12 +269,14 @@
       caseModal.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    caseModal.inert = false;
     caseModal.classList.add("is-open");
     caseModal.setAttribute("aria-hidden", "false");
     body.style.overflow = "hidden";
   }
 
   function closeCaseModal() {
+    caseModal.inert = true;
     caseModal.classList.remove("is-open");
     caseModal.setAttribute("aria-hidden", "true");
     body.style.overflow = "";
@@ -280,13 +302,17 @@
   }
 
   function openMenuOverlay() {
+    indexOverlay.inert = false;
     indexOverlay.classList.add("is-open");
     indexOverlay.setAttribute("aria-hidden", "false");
     menuToggleBtn.setAttribute("aria-expanded", "true");
+    menuCloseBtn.focus({ preventScroll: true });
     body.style.overflow = "hidden";
   }
 
   function closeMenuOverlay() {
+    menuToggleBtn.focus({ preventScroll: true });
+    indexOverlay.inert = true;
     indexOverlay.classList.remove("is-open");
     indexOverlay.setAttribute("aria-hidden", "true");
     menuToggleBtn.setAttribute("aria-expanded", "false");
@@ -294,6 +320,63 @@
   }
 
   // Event Listeners
+  reportButtons.forEach((button) => {
+    button.addEventListener("click", () => showReport(button));
+  });
+
+  // El control externo permite mover el tablero incluso si Power BI captura los gestos.
+  reportPan.addEventListener("input", positionReport);
+  reportViewport.addEventListener("scroll", () => {
+    const distance = reportViewport.scrollWidth - reportViewport.clientWidth;
+    if (distance <= 0) return;
+    reportPan.value = String(100 * reportViewport.scrollLeft / distance);
+    reportViewport.querySelector("iframe:not([hidden])").dataset.position = reportPan.value;
+  });
+  new ResizeObserver(positionReport).observe(reportViewport);
+
+  reportFit.addEventListener("click", () => {
+    const fitted = reportViewer.classList.toggle("is-fitted");
+    reportFit.textContent = fitted ? "Acercar" : "Ver todo";
+    reportPan.disabled = fitted;
+    positionReport();
+  });
+
+  document.getElementById("reportReload").addEventListener("click", () => {
+    const frame = reportViewport.querySelector("iframe:not([hidden])");
+    reportPan.value = frame.dataset.start;
+    positionReport();
+    frame.src = frame.dataset.src;
+  });
+
+  // En navegadores sin pantalla completa para elementos HTML, ampliar dentro de la ventana.
+  reportExpand.hidden = !document.fullscreenEnabled && !reportViewer.showPopover;
+  reportExpand.addEventListener("click", async () => {
+    if (document.fullscreenElement === reportViewer) {
+      await document.exitFullscreen();
+    } else if (reportViewer.hasAttribute("popover")) {
+      reportViewer.hidePopover();
+      reportViewer.removeAttribute("popover");
+      reportExpand.textContent = "Ampliar";
+    } else {
+      if (document.fullscreenEnabled) {
+        try {
+          await reportViewer.requestFullscreen();
+          return;
+        } catch {
+          // Algunos navegadores móviles solo permiten vídeos en pantalla completa.
+        }
+      }
+      if (reportViewer.showPopover) {
+        reportViewer.popover = "manual";
+        reportViewer.showPopover();
+        reportExpand.textContent = "Reducir";
+      }
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    reportExpand.textContent = document.fullscreenElement === reportViewer ? "Reducir" : "Ampliar";
+  });
+
   document.querySelectorAll(".header-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchSection(btn.dataset.section));
   });
@@ -336,6 +419,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (reportViewer.hasAttribute("popover")) reportExpand.click();
       if (caseModal.classList.contains("is-open")) closeCaseModal();
       if (indexOverlay.classList.contains("is-open")) closeMenuOverlay();
     }
