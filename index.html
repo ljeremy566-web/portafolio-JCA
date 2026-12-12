@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JCA — Soluciones de Software e Ingeniería Digital</title>
+  <meta name="description"
+    content="Portafolio de JCA. Creación de soluciones usando software, plataformas web, APIs y sistemas escalables.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theme-dark">
+  <!-- Antigravity Interactive Dot-Field Canvas -->
+  <canvas id="antigravityField" class="antigravity-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <!-- Fixed Left Vertical Rail (#5 Khanh Nguyen) -->
+  <aside class="left-rail" aria-label="Navegación lateral">
+    <a href="#proyectos" class="jca-logo" data-nav="proyectos" aria-label="JCA Inicio">
+      <span class="jca-j">J</span><span class="jca-ca">CA</span>
+    </a>
+
+    <div class="rail-middle"></div>
+
+    <div class="rail-bottom">
+      <button type="button" class="rail-menu-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="indexOverlay">
+        Menu
+      </button>
+      <span class="rail-year">2026</span>
+    </div>
+  </aside>
+
+  <!-- Clean Editorial Header (no background pill on Proyectos) -->
+  <header class="site-header" role="banner">
+    <nav class="header-nav" aria-label="Navegación principal">
+      <div class="header-group" role="tablist" aria-label="Secciones">
+        <button type="button" class="header-tab is-active" data-section="proyectos" role="tab" aria-selected="true">
+          Proyectos
+        </button>
+        <button type="button" class="header-tab" data-section="nosotros" role="tab" aria-selected="false">
+          Nosotros
+        </button>
+      </div>
+
+      <div class="header-divider" aria-hidden="true"></div>
+
+      <div class="header-group header-filters" id="filterGroup" role="group" aria-label="Filtrar proyectos">
+        <button type="button" class="header-filter is-active" data-filter="destacados">
+          Destacados <span class="count" id="countDestacados">04</span>
+        </button>
+        <button type="button" class="header-filter" data-filter="todos">
+          Todos <span class="count" id="countTodos">06</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-screen Editorial Index Overlay (triggered by Menu) -->
+  <div class="index-overlay" id="indexOverlay" aria-hidden="true">
+    <div class="index-overlay-inner">
+      <div class="index-header">
+        <span class="mono-label">INDICE GENERAL / JCA</span>
+        <button type="button" class="text-btn" id="menuCloseBtn">Cerrar</button>
+      </div>
+      <div class="index-grid">
+        <div class="index-col">
+          <span class="mono-label">SECCIONES</span>
+          <ul class="index-links">
+            <li><button type="button" class="index-link" data-jump-section="proyectos">01. Proyectos</button></li>
+            <li><button type="button" class="index-link" data-jump-section="nosotros">02. Nosotros</button></li>
+          </ul>
+        </div>
+        <div class="index-col">
+          <span class="mono-label">ARCHIVO DE PROYECTOS</span>
+          <ul class="index-project-list" id="overlayProjectList"></ul>
+        </div>
+        <div class="index-col index-col-meta">
+          <span class="mono-label">CONTACTO DIRECTO</span>
+          <p class="index-contact-text">hola@jca.studio</p>
+          <p class="index-contact-sub">Equipo de ingeniería y producto enfocado en crear soluciones mediante software,
+            APIs y sistemas digitales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-canvas">
+    <!-- SECTION 1: PROYECTOS (#5 Gallery + #1 BLOND tags) -->
+    <section id="proyectos" class="section-proyectos is-visible" aria-label="Proyectos">
+      <div class="editorial-intro">
+        <h1 class="editorial-headline" id="editorialHeadline">
+          <span class="reveal-line"><span class="reveal-inner">Creamos soluciones</span></span>
+          <span class="reveal-line"><span class="reveal-inner">usando software, código</span></span>
+          <span class="reveal-line"><span class="reveal-inner">y sistemas precisos.</span></span>
+        </h1>
+      </div>
+
+      <!-- Asymmetric Grid (#1 BLOND + #5 numbered) -->
+      <div class="gallery-wrapper" id="galleryWrapper" data-layout="grid">
+        <div class="gallery-track" id="galleryTrack" role="list">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: NOSOTROS (#1 BLOND dark mode + #5 50/50 split) -->
+    <section id="nosotros" class="section-nosotros" aria-label="Nosotros">
+      <div class="about-split">
+        <div class="about-media">
+          <div class="about-jca-light" id="aboutJcaLight" aria-hidden="true"></div>
+          <div class="about-jca-stage" id="aboutJcaStage" aria-label="JCA">
+            <span class="about-jca-j" id="aboutJcaJ">J</span><span class="about-jca-ca" id="aboutJcaCa">CA</span>
+          </div>
+          <div class="about-jca-reflection" aria-hidden="true">
+            <span class="about-jca-j">J</span><span class="about-jca-ca">CA</span>
+          </div>
+        </div>
+
+        <div class="about-editorial">
+          <span class="mono-label">NOSOTROS / JCA</span>
+          <h2 class="about-headline">
+            Somos JCA. <span class="typing-line"><span id="aboutTypingText">Código limpio. Sistemas reales.</span><span
+                class="typing-caret" aria-hidden="true">|</span></span>
+          </h2>
+          <p class="about-lead">
+            Construimos plataformas web, APIs, automatizaciones y herramientas digitales pensadas para operar con
+            velocidad, claridad y estabilidad a largo plazo.
+          </p>
+          <p class="about-body">
+            Desde 2022 colaboramos con empresas tecnológicas, equipos operativos y startups para transformar procesos
+            fragmentados en software confiable. Investigamos el flujo real, diseñamos la arquitectura técnica y
+            ejecutamos cada módulo con precisión.
+          </p>
+
+          <div class="about-stats-row">
+            <div class="stat-block">
+              <span class="mono-label">FUNDACION</span>
+              <span class="stat-value" data-count-target="2022">2022</span>
+            </div>
+            <div class="stat-block">
+              <span class="mono-label">ESPECIALIDADES</span>
+              <span class="stat-value" data-count-target="3" data-pad="2">03</span>
+            </div>
+            <div class="stat-block">
+              <span class="mono-label">SOLUCIONES</span>
+              <span class="stat-value" data-count-target="24" data-suffix="+">24+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Members Showcase: Portrait + Role + Description + Minimalist Quote -->
+      <div class="team-showcase">
+        <div class="team-showcase-header">
+          <span class="mono-label">EQUIPO / 03 INTEGRANTES</span>
+          <p class="team-showcase-sub">Tres perfiles técnicos trabajando en arquitectura, datos e interfaz.</p>
+        </div>
+
+        <div class="team-profiles">
+          <article class="team-profile-row">
+            <div class="team-portrait-frame">
+              <img src="assets/team/team-backend.jpg" alt="Backend Developer — JCA">
+            </div>
+            <div class="team-profile-info">
+              <div class="team-profile-top">
+                <span class="mono-label">01 / JCA</span>
+                <h3 class="team-role-title">Backend Developer</h3>
+              </div>
+              <p class="team-profile-desc">
+                Encargado de la lógica central del negocio, diseño de APIs, bases de datos y arquitectura de servicios
+                resilientes. Construye la base técnica que permite que cada plataforma escale sin cuellos de botella.
+              </p>
+              <blockquote class="team-quote">
+                “El mejor código es el que resuelve lo complejo con la menor fricción posible.”
+              </blockquote>
+            </div>
+          </article>
+
+          <article class="team-profile-row">
+            <div class="team-portrait-frame">
+              <img src="assets/team/team-data.jpg" alt="Backend &amp; Data Analyst — JCA">
+            </div>
+            <div class="team-profile-info">
+              <div class="team-profile-top">
+                <span class="mono-label">02 / JCA</span>
+                <h3 class="team-role-title">Backend &amp; Data Analyst</h3>
+              </div>
+              <p class="team-profile-desc">
+                Especializado en modelado de datos, métricas operativas, pipelines y lógica de servidor. Transforma
+                grandes volúmenes de transacciones y eventos en indicadores claros para tomar decisiones reales.
+              </p>
+              <blockquote class="team-quote">
+                “Los datos solo importan cuando se convierten en una decisión accionable.”
+              </blockquote>
+            </div>
+          </article>
+
+          <article class="team-profile-row">
+            <div class="team-portrait-frame">
+              <img src="assets/team/team-frontend.jpg" alt="Front-end UI/UX Developer — JCA">
+            </div>
+            <div class="team-profile-info">
+              <div class="team-profile-top">
+                <span class="mono-label">03 / JCA</span>
+                <h3 class="team-role-title">Front-end UI/UX Developer</h3>
+              </div>
+              <p class="team-profile-desc">
+                Responsable de la experiencia de usuario, sistemas visuales e ingeniería frontend. Traduce procesos
+                técnicos en interfaces rápidas, legibles y precisas donde cada interacción tiene intención.
+              </p>
+              <blockquote class="team-quote">
+                “La claridad visual no es decoración; es la forma más directa de respeto al usuario.”
+              </blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- div vacio -->
+      <div class="div-vacio">
+        <h1 class="texto-div-vacio">¿Estas listo para empezar?</h1>
+      </div>
+
+
+
+
+
+      <!-- Asymmetric Footer -->
+      <footer class="studio-footer">
+        <div class="footer-left">
+          <span class="mono-label">INICIAR UN PROYECTO</span>
+          <div class="footer-email-row">
+            <a href="mailto:hola@jca.studio" class="footer-email">hola@jca.studio</a>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Copiar</button>
+          </div>
+        </div>
+        <div class="footer-right">
+          <span class="mono-label" id="studioLiveClock">JCA — 2026</span>
+          <span class="footer-note">Creación de soluciones usando software e ingeniería digital.</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Floating Bottom-Left Case Study Switcher (#4 Amos Cimpean) -->
+  <div class="floating-switcher" id="floatingSwitcher" aria-label="Navegador rápido de proyectos">
+    <div class="switcher-info">
+      <span class="switcher-index" id="switcherIndex">01 / 04</span>
+      <span class="switcher-title" id="switcherTitle">Pabellón Monolito</span>
+    </div>
+    <div class="switcher-actions">
+      <button type="button" class="switcher-btn" id="switcherPrev">Ant.</button>
+      <button type="button" class="switcher-btn" id="switcherNext">Sig.</button>
+      <button type="button" class="switcher-btn switcher-btn-primary" id="switcherOpen">Ver caso</button>
+    </div>
+  </div>
+
+  <!-- Case Study Bento Modal / Drawer (#4 Amos Cimpean) -->
+  <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="caseModalTitle">
+    <div class="case-modal-bar">
+      <div class="case-bar-left">
+        <span class="mono-label" id="caseModalIndex">01.</span>
+        <span class="case-bar-title" id="caseModalBarTitle">Pabellón Monolito</span>
+      </div>
+      <button type="button" class="text-btn" id="caseCloseBtn">Cerrar</button>
+    </div>
+
+    <div class="case-modal-body" id="caseModalBody">
+      <!-- Populated dynamically by app.js -->
+    </div>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
