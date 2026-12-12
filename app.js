@@ -627,7 +627,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         if (navigator.clipboard) {
-          navigator.clipboard.writeText("hola@jca.studio").catch(() => {});
+          navigator.clipboard.writeText("jcasoftwaresolution@gmail.com").catch(() => {});
         }
         copyBtn.textContent = "Copiado";
         setTimeout(() => {
