@@ -104,8 +104,36 @@ window.JCA_PROJECTS = [
     ]
   },
   {
-    id: "kristell-importaciones",
+    id: "tei-naal",
     number: "05.",
+    title: "TEI — NAAL Corporation",
+    client: "NAAL Corporation S.A.C.",
+    category: "Plataforma Educativa",
+    year: "2026",
+    featured: true,
+    image: "assets/real/tei-hero.jpg",
+    gallery: [
+      "assets/real/tei-servicios.jpg",
+      "assets/real/tei-certificaciones.jpg",
+      "assets/real/tei-cuenta.jpg",
+      "assets/real/tei-director.jpg"
+    ],
+    summary: "Plataforma web académica y comercial para formación especializada, asesoría en investigación científica, certificaciones profesionales y cuenta estudiantil.",
+    role: "Diseño UI/UX, arquitectura web y desarrollo full-stack",
+    description: "Desarrollamos la plataforma digital de TEI (NAAL Corporation S.A.C., Chimbote, Perú), orientada a estudiantes, profesionales e instituciones. Integra catálogo de cursos y 17 servicios de investigación científica con filtros por categoría, exámenes de certificación profesional (BAPC, SACPC, TDPC, TFPPC), carrito de compras, portal Cuenta NAAL con autenticación y perfil académico del Dr. Alfredo Daza Vergaray con publicaciones y libros en Big Data y minería de datos.",
+    specs: [
+      { label: "Módulos", value: "Cursos, Servicios, Certificaciones, Cuenta NAAL" },
+      { label: "Servicios", value: "17 servicios filtrables en 5 áreas académicas" },
+      { label: "Certificaciones", value: "Exámenes BAPC, SACPC, TDPC y TFPPC" }
+    ],
+    bentoNotes: [
+      "Portal Cuenta NAAL con acceso, registro y seguimiento de clases, materiales y certificados.",
+      "Sección de Dirección Académica con trayectoria, publicaciones científicas y libros publicados."
+    ]
+  },
+  {
+    id: "kristell-importaciones",
+    number: "06.",
     title: "Kristell Importaciones",
     client: "Kristell",
     category: "Diseño UI / Figma",
@@ -130,7 +158,7 @@ window.JCA_PROJECTS = [
   },
   {
     id: "litloss-portfolio",
-    number: "06.",
+    number: "07.",
     title: "Litloss",
     client: "Litloss Music",
     category: "Diseño UI / Figma",
