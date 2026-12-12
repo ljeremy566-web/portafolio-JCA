@@ -342,42 +342,12 @@
   });
 
   // =========================================================
-  // ANTIGRAVITY INTERACTIVE PARTICLE FIELD & MAGNETIC CURSOR
+  // MAGNETIC CURSOR & CURSOR AURA (Sin puntos en el fondo)
   // =========================================================
   function initAntigravityField() {
-    const canvas = document.getElementById("antigravityField");
     const aura = document.getElementById("cursorAura");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    const spacing = 42;
-    const radius = 150;
-    const dots = [];
 
     const mouse = { x: -999, y: -999, smoothX: -999, smoothY: -999 };
-
-    function buildDots() {
-      dots.length = 0;
-      const cols = Math.ceil(width / spacing) + 1;
-      const rows = Math.ceil(height / spacing) + 1;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const ox = c * spacing;
-          const oy = r * spacing;
-          dots.push({ ox, oy, x: ox, y: oy, vx: 0, vy: 0 });
-        }
-      }
-    }
-
-    buildDots();
-
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      buildDots();
-    });
 
     window.addEventListener("mousemove", (e) => {
       mouse.x = e.clientX;
@@ -402,46 +372,14 @@
       });
     });
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
+    if (!aura) return;
 
+    function animate() {
       if (mouse.x > -500) {
         mouse.smoothX += (mouse.x - mouse.smoothX) * 0.16;
         mouse.smoothY += (mouse.y - mouse.smoothY) * 0.16;
-        if (aura) {
-          aura.style.transform = `translate3d(${mouse.smoothX - 170}px, ${mouse.smoothY - 170}px, 0)`;
-        }
+        aura.style.transform = `translate3d(${mouse.smoothX - 170}px, ${mouse.smoothY - 170}px, 0)`;
       }
-
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const dx = d.x - mouse.smoothX;
-        const dy = d.y - mouse.smoothY;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist < radius && dist > 0.01) {
-          const force = (1 - dist / radius) * 2.4;
-          d.vx += (dx / dist) * force;
-          d.vy += (dy / dist) * force;
-        }
-
-        // Spring back to origin
-        d.vx += (d.ox - d.x) * 0.08;
-        d.vy += (d.oy - d.y) * 0.08;
-        d.vx *= 0.82;
-        d.vy *= 0.82;
-
-        d.x += d.vx;
-        d.y += d.vy;
-
-        const proximity = dist < radius ? 1 - dist / radius : 0;
-        ctx.fillStyle = `rgba(255, 255, 255, ${(0.1 + proximity * 0.55).toFixed(2)})`;
-
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, 1 + proximity * 0.9, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       requestAnimationFrame(animate);
     }
 
